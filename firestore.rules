@@ -6,6 +6,13 @@ service cloud.firestore {
       allow read, delete: if true;
       allow create, update: if tarefaValida(request.resource.data);
     }
+    // Tarefas fixas do cronograma que foram apagadas (o id é a chave da tarefa, ex.: producao-3).
+    match /removidas/{id} {
+      allow read, delete: if true;
+      allow create, update: if request.resource.data.keys().hasOnly(['k', 'at'])
+        && request.resource.data.k == id && id.size() <= 40
+        && request.resource.data.at is number;
+    }
     // Todo o resto do banco fica fechado.
     match /{caminho=**} {
       allow read, write: if false;
