@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronograma Águas Profundas</title>
+<meta name="claude:search" content="Painel de cronograma de um EP de rap, no estilo de um aplicativo de planejamento: barra no topo, menu lateral com as etapas e a equipe, e páginas com as tarefas agrupadas por mês, cada uma com responsável e datas. Tons de azul-petróleo com um cartão principal de águas profundas, ondas e raios de luz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0f2328;--text:#36494e;--muted:#6f8589;--ph:#a7b8bb;--line:#dde8e8;--line2:#cfdddd;--surface:#fff;--canvas:#eef4f3;--acc:#0e5a66;--acc-d:#0a4651;--acc-s:#e2f0f0;--acc-l:#b9d9da;--deep:#041821;--sea:#0b3f4c;--hot:#c8502f;--hot-s:#fbece6;--r:14px;--rs:10px;--top:64px;--side:248px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--canvas)}
+body{color:var(--ink);font:15px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.i{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.top{position:fixed;z-index:8;inset:0 0 auto 0;height:var(--top);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 24px;border-bottom:1px solid var(--line);background:var(--surface)}
+.brand{display:inline-flex;align-items:center;gap:9px;color:var(--acc)}
+.brand svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brand b{font-size:24px;font-weight:500;letter-spacing:-1px;line-height:1}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--acc-s);color:var(--acc);font-size:13px;font-weight:500;white-space:nowrap}
+.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.side{position:fixed;z-index:7;top:var(--top);bottom:0;left:0;width:var(--side);display:flex;flex-direction:column;overflow-y:auto;padding:18px 12px 16px;border-right:1px solid var(--line);background:var(--surface)}
+.lbl{padding:16px 12px 8px;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:1.1px}
+.nav{display:grid;gap:4px}
+.ni{display:flex;width:100%;min-height:44px;align-items:center;gap:12px;padding:10px 12px;border:1px solid transparent;border-radius:var(--rs);background:none;color:var(--text);text-align:left;font-size:14px}
+.ni:hover{background:#f6faf9;color:var(--ink)}
+.ni[aria-current=page]{border-color:var(--acc-l);background:var(--acc-s);color:var(--acc);font-weight:500}
+.ni .n{margin-left:auto;font-size:12px;color:var(--muted)}
+.ni[aria-current=page] .n{color:var(--acc)}
+.sp{flex:1;min-height:18px}
+.note{margin:8px 2px 12px;padding:16px;border:1px solid #1a5563;border-radius:var(--rs);color:#d7eeee;background:radial-gradient(circle at 90% 0,rgba(127,224,214,.25),transparent 60%),var(--sea);font-size:13px}
+.note p{margin:0 0 10px;line-height:1.5}.note b{color:#fff;font-weight:600}
+.trk{height:5px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden}.trk span{display:block;height:100%;background:#7fe0d6;border-radius:inherit}
+.note small{display:block;margin-top:8px;color:#a9cfd0;font-size:12px}
+.foot{color:var(--ph);text-align:center;font-size:10px;letter-spacing:.9px}
+main{margin-left:var(--side);padding-top:var(--top)}
+.pg{max-width:1240px;margin:0 auto;padding:32px 32px 56px}
+.head{margin-bottom:26px}
+.eb{margin:0;color:var(--acc);font-size:12px;font-weight:500;letter-spacing:1.4px}
+h1{margin:6px 0 4px;font-size:32px;font-weight:500;line-height:1.15;letter-spacing:-.6px}
+.head p{margin:0;color:var(--muted);max-width:70ch}
+.card{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);box-shadow:0 1px 2px rgba(15,35,40,.04)}
+.ev{position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:26px 26px 26px 28px;margin-bottom:20px;border:0;color:#e6f5f4;background:linear-gradient(160deg,#126d7a 0%,var(--sea) 45%,var(--deep) 100%)}
+.ev svg.bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ev>*{position:relative}
+.evi{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:rgba(127,224,214,.16);color:#9ff0e6}
+.evi svg{width:26px;height:26px}
+.evt{flex:1;min-width:240px}
+.evt h2{margin:0;font-size:22px;font-weight:500;color:#fff}
+.evt p{margin:4px 0 0;color:#a9cfd0}
+.ev .pill{background:rgba(127,224,214,.16);color:#9ff0e6;margin-bottom:8px}
+.cd{display:flex;gap:8px}
+.cu{min-width:72px;padding:9px 10px;border:1px solid rgba(159,240,230,.25);border-radius:var(--rs);background:rgba(255,255,255,.05);text-align:center}
+.cu strong{display:block;font-size:24px;font-weight:600;line-height:1.15;color:#fff;font-variant-numeric:tabular-nums}
+.cu span{font-size:12px;color:#a9cfd0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.st{padding:20px}
+.st span{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
+.st span svg{color:var(--acc)}
+.st strong{display:block;margin-top:12px;font-size:28px;font-weight:600;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+.st small{color:var(--muted);font-size:13px}
+.st.hot strong{color:var(--hot)}
+.cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:start}
+.pn{padding:22px}
+.pn h3{margin:0 0 2px;font-size:17px;font-weight:500}
+.pn .sub{margin:0 0 12px;color:var(--muted);font-size:13px}
+.tl{display:grid;grid-template-columns:78px 14px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left}
+.tl:last-child{border-bottom:0}
+button.tl:hover .tt{color:var(--acc)}
+.tm{padding-top:1px;color:var(--acc);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.mk{position:relative;width:12px;height:12px;margin-top:5px;border:2px solid var(--c,var(--acc-l));border-radius:50%;background:#fff}
+.tl.k .mk{border-color:var(--hot);background:var(--hot)}
+.tt{font-size:15px;font-weight:500}
+.td{margin-top:2px;color:var(--muted);font-size:13px}
+.meta{padding:2px 10px;border-radius:999px;background:#eef4f3;color:var(--text);font-size:12px;white-space:nowrap}
+.att{overflow:hidden;padding:0}
+.att .ah{padding:16px 22px;background:var(--hot);color:#fff}
+.att .ah h3{margin:0;font-size:17px;font-weight:500}.att .ah p{margin:2px 0 0;font-size:13px;color:#ffe3d9}
+.att ul{list-style:none;margin:0;padding:4px 22px 10px}
+.att li{padding:12px 0;border-bottom:1px solid var(--line)}.att li:last-child{border-bottom:0}
+.att b{display:block;font-weight:500}.att span{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line2);border-radius:999px;background:#fff;color:var(--muted);font-size:13px}
+.chip strong{color:var(--ink);font-weight:600}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+.ck{overflow:hidden}
+.ch{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--line)}
+.ch h3{margin:0;font-size:16px;font-weight:500}
+.ch h3 small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.ci{padding:4px 20px}
+.it{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.grid2 .wide{grid-column:1/-1}
+.wide .ci{columns:2;column-gap:32px}.wide .it{break-inside:avoid}
+@media(max-width:700px){.wide .ci{columns:1}}
+.it i{width:10px;height:10px;margin-top:6px;border-radius:50%;background:var(--c,var(--acc))}
+.it.k i{background:var(--hot)}
+.it .x{font-size:15px;color:var(--ink)}
+.it .y{grid-column:2/-1;color:var(--muted);font-size:13px}
+.it .y em{font-style:normal;color:var(--hot)}
+.calw{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.cal{padding:18px}
+.calh{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:14px}
+.calh h2{margin:0 6px;font-size:20px;font-weight:500}
+.calh .meta{margin-left:auto}
+.nb{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--line2);border-radius:var(--rs);background:#fff}
+.nb:hover{background:var(--acc-s);color:var(--acc)}
+.wk,.gd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wk span{padding:2px 6px 6px;color:var(--muted);font-size:12px;font-weight:500}
+.dy{display:flex;flex-direction:column;align-items:stretch;gap:3px;min-height:98px;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;text-align:left}
+.dy.o{background:#f7faf9;color:var(--ph)}
+.dy:hover{border-color:var(--acc-l)}
+.dy[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.dn{font-size:13px;font-weight:500;line-height:22px}
+.dy.td .dn{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff}
+.e2{display:block;overflow:hidden;padding:1px 6px;border-radius:5px;background:var(--acc-s);color:var(--acc);font-size:11.5px;line-height:1.5;white-space:nowrap;text-overflow:ellipsis}
+.e2.k{background:var(--hot-s);color:var(--hot)}
+.e2.u{background:#1f9aa8;color:#fff}
+.e2.more{background:none;color:var(--muted);padding:0 6px}
+.e2.u{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;box-shadow:0 6px 16px rgba(4,24,33,.25)}
+.dy.drop{border-color:#1f9aa8;background:#e6f6f6}
+body.dragging,body.dragging *{cursor:grabbing!important;user-select:none;-webkit-user-select:none}
+.lg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;color:var(--muted);font-size:12px}
+.lg span{display:inline-flex;align-items:center;gap:6px}.lg i{width:10px;height:10px;border-radius:3px}
+.dayp h3::first-letter{text-transform:uppercase}
+.de{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--line)}
+.de:last-child{border-bottom:0}
+.de i{flex:none;width:9px;height:9px;margin-top:7px;border-radius:50%;background:var(--acc)}
+.de.k i{background:var(--hot)}.de.u i{background:#1f9aa8}
+.de b{display:block;font-size:14px;font-weight:500}.de span{color:var(--muted);font-size:12.5px}
+.dx{flex:1}
+.da{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+.da input{padding:5px 8px;border:1px solid var(--line2);border-radius:8px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.de .rm{min-height:32px;padding:4px 10px;border:0;border-radius:6px;background:none;color:var(--muted);font-size:12px}
+.de .rm:hover,.de .rm[data-armed]{background:var(--hot-s);color:var(--hot)}
+.emp{margin:0;color:var(--muted);font-size:13px}
+.fm{display:grid;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.fm h4{margin:0;font-size:15px;font-weight:500}
+.fm label{display:grid;gap:4px;color:var(--muted);font-size:13px}
+.fm input,.fm select{width:100%;padding:9px 11px;border:1px solid var(--line2);border-radius:var(--rs);background:#fff;color:var(--ink);font:inherit;font-size:14px}
+.fm input:focus,.fm select:focus{outline:2px solid var(--acc-l);border-color:var(--acc)}
+.btn{padding:11px 14px;border:0;border-radius:var(--rs);background:var(--acc);color:#fff;font-weight:500}
+.btn:hover{background:var(--acc-d)}.btn:disabled{opacity:.6}
+.fmsg{margin:0;color:var(--muted);font-size:12px}
+.mob{display:none}.cpr{display:none}
+@media(max-width:1100px){.calw{grid-template-columns:1fr}}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:1fr}}
+@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+@media(max-width:640px){.cal{padding:12px}.dy{min-height:56px;padding:4px}.e2{height:6px;padding:0;font-size:0;border-radius:3px}.e2.more{display:none}.wk span{padding:2px;font-size:11px}.calh h2{font-size:17px}.pn{padding:18px}.ch{padding:14px 16px}.ci{padding:2px 16px}}
+@media(max-width:520px){.it{grid-template-columns:10px minmax(0,1fr)}.it .meta{grid-column:2;justify-self:start;white-space:normal}.ch{flex-wrap:wrap}.ev{padding:22px 20px}.cu{min-width:64px}}
+@media(max-width:1000px){
+ .fm input,.fm select,.da input{font-size:16px}
+ .side{display:none}main{margin-left:0}
+ .mob{display:flex;position:fixed;z-index:7;top:var(--top);inset-inline:0;gap:6px;overflow-x:auto;padding:8px 16px;background:var(--surface);border-bottom:1px solid var(--line);scrollbar-width:none}
+ .mob .ni{flex:none;width:auto;min-height:40px;padding:8px 14px}
+ main{padding-top:calc(var(--top) + 58px)}
+ .pg{padding:22px 16px 48px}
+ .top .pill{display:none}
+ h1{font-size:28px}
+ .tl{grid-template-columns:62px 14px minmax(0,1fr)}.tl .meta{grid-column:3;justify-self:start}
+}
+@media(max-width:480px){.stats{grid-template-columns:1fr}.cu{min-width:60px}}
+@page{size:A4 landscape;margin:12mm}
+@media print{
+ html,body{background:#fff}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .top,.side,.mob{display:none!important}
+ main{margin:0;padding:0}
+ .pg{padding:0;max-width:none}
+ section[hidden]{display:block!important}
+ #calendario .calw,#calendario>.ck,#calendario .head p{display:none!important}
+ .cpr{display:block!important}
+ .cpg{display:grid;grid-template-columns:1fr 1fr;gap:7mm;break-inside:avoid}
+ .cpg+.cpg{break-before:page}
+ .cpm{padding:4mm;border:1px solid var(--line);border-radius:10px}
+ .cph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.5mm}.cph b{font-size:15px;font-weight:600}.cph span{color:var(--muted);font-size:11px}
+ .cpt{display:flex;flex-wrap:wrap;gap:2px 10px;min-height:5mm;margin-bottom:2.5mm;color:var(--text);font-size:10px}
+ .cpt span{display:inline-flex;align-items:center;gap:4px}.cpt i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+ .cpw,.cpd{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+ .cpw span{padding:0 3px 2px;color:var(--muted);font-size:9px}
+ .pd{height:19mm;overflow:hidden;padding:2px 3px;border:1px solid var(--line);border-radius:4px;font-size:9px}
+ .pd.o{background:#f7faf9;color:var(--ph)}
+ .pd>span:first-child{display:block;font-size:10px;font-weight:600}
+ .pd .e2{margin-top:1px;padding:1px 3px;font-size:8px;line-height:1.25;white-space:normal}
+ section{break-before:page}section:first-of-type{break-before:auto}
+ .card{box-shadow:none}
+ .ev{padding:20px 24px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cols{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .grid2{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .pn{padding:16px}.tl{padding:8px 0;grid-template-columns:78px 14px minmax(0,1fr) auto}.tl .meta{grid-column:auto}
+ .it{padding:6px 0}.it .x{font-size:13px}.it .y{font-size:12px}.ch{padding:10px 16px}.ci{padding:2px 16px}
+ .wide .ci{columns:2}
+ .tl,.it,.att li,.st{break-inside:avoid}
+ .head{margin-bottom:16px}
+ .pf{display:flex!important}
+}
+.pf{display:none;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);color:var(--acc);font-size:12px}
+.pf b{font-weight:600}
+</style>
+</head>
+<body>
+<header class="top">
+ <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3.5c4.6 6.3 8 10.3 8 14.3a8 8 0 0 1-16 0c0-4 3.4-8 8-14.3z"/><path d="M11 19.5c1.7 1.3 3.3 1.3 5 0s3.3-1.3 5 0"/></svg><b>águas profundas</b></span>
+ <span class="pill" id="topPill"><i></i><span>Cronograma do EP</span></span>
+</header>
+
+<aside class="side" aria-label="Navegação">
+ <div class="lbl">VISÃO</div>
+ <div class="nav" id="navA"></div>
+ <div class="lbl">ETAPAS</div>
+ <div class="nav" id="navB"></div>
+ <div class="sp"></div>
+ <div class="note"><p>Uma faixa de cada vez.<br><b>Do pagamento ao lançamento em 6 meses.</b></p><div class="trk"><span id="prog" style="width:0"></span></div><small id="progL">O projeto começa em 06/09/2027</small></div>
+ <div class="foot">EMCEE CANELA · EP ÁGUAS PROFUNDAS</div>
+</aside>
+<nav class="mob" id="mob" aria-label="Navegação"></nav>
+
+<main><div class="pg" id="pages">
+ <section id="inicio">
+  <div class="pf"><b>Águas Profundas · Cronograma do EP</b><span>Emcee Canela</span></div>
+  <div class="head"><p class="eb">CRONOGRAMA DO PROJETO</p><h1>Águas Profundas</h1><p>EP de Emcee Canela: 6 faixas, mini documentário, 6 vídeos Faixa a Faixa, zine de letras comentadas e lançamento gratuito com roda de conversa e Libras no Ponto de Cultura Caxanga da Nalzira – Latinta (Serra/ES).</p></div>
+
+  <div class="card ev">
+   <svg class="bg" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="ry" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9fff8" stop-opacity=".22"/><stop offset="1" stop-color="#d9fff8" stop-opacity="0"/></linearGradient></defs>
+    <polygon points="620,0 680,0 820,220 690,220" fill="url(#ry)"/><polygon points="760,0 790,0 950,220 870,220" fill="url(#ry)"/>
+    <path d="M0 170 C150 140 300 200 500 165 S820 135 1000 170 V220 H0Z" fill="#7fe0d6" opacity=".08"/>
+    <path d="M0 195 C180 170 380 225 620 190 S880 175 1000 200 V220 H0Z" fill="#041821" opacity=".55"/>   </svg>
+   <span class="evi"><svg class="i" viewBox="0 0 24 24"><path d="M3 15c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0M3 19c2 1.5 4 1.5 6 0s4-1.5 6 0 4 1.5 6 0"/><path d="M12 3c2.5 3.4 4 5.4 4 7.4a4 4 0 0 1-8 0c0-2 1.5-4 4-7.4z"/></svg></span>
+   <div class="evt"><span class="pill"><i></i><span id="evPill">Mês 1 começa em 06/09/2027</span></span><h2 id="evTitle">Início dos trabalhos</h2><p>Pagamento da parcela Secult em 27/08/2027. Os trabalhos começam 10 dias depois.</p></div>
+   <div class="cd" id="cd"></div>
+  </div>
+
+  <div class="stats">
+   <div class="card st"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Pagamento Secult</span><strong>27/08/2027</strong><small>Mês 1 começa em 06/09</small></div>
+   <div class="card st"><span><svg class="i" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>Faixas com o Braun</span><strong>05/12/2027</strong><small>Fim do 3º mês</small></div>
+   <div class="card st hot"><span><svg class="i" viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/></svg>Lançamento e evento</span><strong>Mês 6</strong><small>Até 05/03/2028</small></div>
+   <div class="card st"><span><svg class="i" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>Tarefas</span><strong id="nTasks">35</strong><small>em 5 etapas</small></div>
+  </div>
+
+  <div class="cols">
+   <div class="card pn"><h3>Etapas do projeto</h3><p class="sub">Toque numa etapa para ver as tarefas.</p><div id="phList"></div></div>
+   <div class="card att"><div class="ah"><h3>Falta decidir</h3><p>Pendências que travam o resto do cronograma</p></div>
+    <ul>
+     <li><b>Quem faz o design</b><span>A identidade visual (R$ 1.500) precisa ficar pronta até o mês 2: capa, zine e flyers dependem dela.</span></li>
+     <li><b>Encontros de segunda-feira</b><span>Confirmar com o Will a reunião semanal de acompanhamento.</span></li>
+     <li><b>Data exata do lançamento</b><span>Fechar com o Canela e o Ponto de Cultura. O envio à distribuidora é 3 a 4 semanas antes.</span></li>
+     <li><b>Prazo total do edital</b><span>Este cronograma usa 6 meses. Se o edital der mais tempo, o lançamento ganha folga.</span></li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <section id="calendario" hidden>
+  <div class="pf"><b>Águas Profundas · Cronograma do EP</b><span>Calendário</span></div>
+  <div class="head"><p class="eb">VISÃO GERAL</p><h1>Calendário</h1><p>Os marcos do projeto dia a dia. Clique num dia para ver o que tem nele e adicionar uma tarefa. Para mudar a data de uma tarefa adicionada, arraste-a para outro dia ou troque a data no painel do dia.</p></div>
+  <div class="calw">
+   <div class="card cal">
+    <div class="calh"><button class="nb" id="calPrev" aria-label="Mês anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><button class="nb" id="calNext" aria-label="Próximo mês"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button><h2 id="calT"></h2><span class="meta" id="calPm"></span></div>
+    <div class="wk" aria-hidden="true"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span></div>
+    <div class="gd" id="calG"></div>
+    <div class="lg"><span><i style="background:var(--hot)"></i>Prazo ou marco</span><span><i style="background:var(--acc-l)"></i>Começa um mês do projeto</span><span><i style="background:#1f9aa8"></i>Tarefa adicionada</span></div>
+   </div>
+   <div class="card pn dayp">
+    <h3 id="dT"></h3><p class="sub" id="dS"></p>
+    <div id="dL"></div>
+    <form class="fm" id="fm">
+     <h4>Adicionar tarefa</h4>
+     <label>Tarefa<input id="fT" required maxlength="120" placeholder="Ex.: Reunião com o Ponto de Cultura"></label>
+     <label>Data<input id="fD" type="date" required></label>
+     <label>Responsável<select id="fR"></select></label>
+     <label>Observação<input id="fN" maxlength="160" placeholder="Opcional"></label>
+     <button class="btn" id="fB" type="submit">Adicionar</button>
+     <p class="fmsg" id="fM" role="status"></p>
+    </form>
+   </div>
+  </div>
+  <div class="card ck" style="margin-top:16px"><div class="ch"><h3>No cronograma neste mês<small id="cmS"></small></h3><span class="meta" id="cmN"></span></div><div class="ci" id="cmL"></div></div>
+  <div class="cpr" id="calPrint"></div>
+ </section>
+</div></main>
+
+<script>
+{
+const P=[
+{id:"pre-producao",n:"Pré-produção",c:"#5fc9c0",ic:'<path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z"/><path d="M16 5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h2M9 12h6M9 16h4"/>',d:"Organizar a casa antes de começar: equipe, pagamentos, datas e identidade.",t:[
+["Reunião de alinhamento com toda a equipe","Produção executiva",1,1],
+["Confirmar com o Will os encontros de segunda-feira","Produção executiva",1,1],
+["Pegar a chave PIX de cada profissional","Produção executiva",1,1,"Sem PIX não tem pagamento"],
+["Contrato ou termo assinado com cada profissional","Produção executiva",1,1],
+["Criar pasta no Drive para notas fiscais e recibos","Produção executiva",1,1],
+["Modelo de recibo e nota de pagamento","Produção executiva",1,1],
+["Modelo de relatório (o do edital)","Produção executiva",1,1,"Preencher durante o projeto, não só no fim"],
+["Definir quem vai fazer o design","Produção + Canela",1,1],
+["Fechar a data do lançamento com o Ponto de Cultura","Produção executiva",1,1],
+["Definir a data de lançamento do EP","Canela + Produção",1,1],
+["Plano de comunicação e cronograma de conteúdos","Upli Agência",1,2],
+["Identidade visual do projeto","Designer (a definir)",1,2,"Com as marcas obrigatórias do edital"]]},
+{id:"producao",n:"Produção do EP",c:"#1f9aa8",ic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',d:"Letras, beats e gravação. Prazo combinado: 3 meses para entregar as faixas ao Braun.",t:[
+["Selecionar os instrumentais","Canela + humanurbano",1,1],
+["Escrever e finalizar as letras","Emcee Canela",1,2,"Meus Atritos, Olho Aberto e Na Volta já têm demo"],
+["Produção dos 6 instrumentais","humanurbano",1,3],
+["Gravação das vozes","Canela + humanurbano",2,3],
+["Entregar as 6 faixas gravadas ao Braun","Canela + humanurbano",3,3,"Combinado: 3 meses",1],
+["Fotos de estúdio e bastidores","Varas",2,3],
+["Filmagem do processo para o mini documentário","Equipe audiovisual",2,3,"Filmar durante as gravações"],
+["Mixagem e masterização das 6 faixas","Braun",4,4]]},
+{id:"finalizacao",n:"Finalização",c:"#2f78a8",ic:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3"/>',d:"Capa, zine, vídeos e documentário prontos, e o EP enviado às plataformas.",t:[
+["Ensaio e capa oficial do EP","Varas + Designer",3,4],
+["Zine: caderno digital de letras comentado","Canela + Designer",3,5,"Legível por leitor de tela"],
+["Gravar os 6 vídeos Faixa a Faixa","Upli + Canela",4,4],
+["Editar os 6 vídeos com legenda","Upli Agência",4,5],
+["Edição do mini documentário com legenda","Equipe audiovisual",4,5],
+["Registro ISRC e envio à distribuidora","Produção executiva",5,5,"3 a 4 semanas antes do lançamento"]]},
+{id:"lancamento",n:"Divulgação e lançamento",c:"#c8502f",ic:'<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>',d:"Imprensa, flyers e vídeos esquentando o público até o lançamento e o evento.",t:[
+["Release para imprensa, portais e blogs de rap","Upli Agência",5,6],
+["Flyers A5 nas batalhas e eventos (Serra e Grande Vitória)","Produção + Upli",5,6],
+["Confirmar intérprete de Libras","Produção executiva",5,5],
+["Publicar os 6 vídeos Faixa a Faixa","Upli Agência",5,6,"Começar antes do lançamento"],
+["Lançamento do EP nas plataformas","Todos",6,6,"",1],
+["Evento + roda de conversa no Ponto de Cultura (1h, até 40 pessoas, com Libras)","Canela, humanurbano, Braun",6,6,"Fotos e lista de presença",1],
+["Publicar o mini documentário e a zine","Upli Agência",6,6]]},
+{id:"encerramento",n:"Encerramento",c:"#6f8589",ic:'<path d="M3 7h18v3H3zM5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M10 14h4"/>',d:"Comprovantes guardados desde o começo e a prestação de contas entregue.",t:[
+["Juntar comprovantes: notas, recibos, prints, matérias, fotos","Produção executiva",1,6,"Desde o mês 1"],
+["Relatório final e prestação de contas","Produção executiva",6,6,"Conferir o prazo no edital"]]}
+];
+const TEAM=[["Emcee Canela","Canela","Artista: letras, voz, vídeos e textos da zine"],["humanurbano","humanurbano","Produção musical, instrumentais e gravação"],["Braun","Braun","Mixagem, masterização e roda de conversa"],["Upli Agência","Upli","Comunicação, redes, vídeos e imprensa"],["Varas","Varas","Fotografia: estúdio, capa e lançamento"],["Equipe audiovisual","audiovisual","Mini documentário"],["Designer (a definir)","Designer","Identidade visual, capa, zine e flyers"],["Produção executiva","Produção","Organização, pagamentos e prestação de contas"]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const S=new Date(2027,8,6),add=m=>new Date(S.getFullYear(),S.getMonth()+m,S.getDate());
+const f=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
+const ini=m=>f(add(m-1)),fim=m=>f(new Date(add(m)-864e5));
+const per=(a,b)=>a===b?"Mês "+a:"Meses "+a+" a "+b;
+const mm=(a,b)=>a===b?"M"+a:"M"+a+"–"+b;
+const svg=p=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+P.forEach((p,i)=>{p.i=i+1;p.a=Math.min(...p.t.map(x=>x[2]));p.b=Math.max(...p.t.map(x=>x[3]))});
+const all=P.flatMap(p=>p.t.map(x=>({x,p})));
+document.getElementById("nTasks").textContent=all.length;
+const item=(x,c,extra)=>`<div class="it${x[5]?" k":""}" style="--c:${c}"><i></i><span class="x">${esc(x[0])}</span><span class="meta">${esc(extra)}</span>${x[4]||x[3]>x[2]?`<span class="y">${x[3]>x[2]?"Vai até o mês "+x[3]+" ("+fim(x[3])+")":""}${x[4]&&x[3]>x[2]?" · ":""}${x[4]?`<em>${esc(x[4])}</em>`:""}</span>`:""}</div>`;
+document.getElementById("phList").innerHTML=P.map(p=>`<button class="tl" data-go="${p.id}" style="--c:${p.c}"><span class="tm">${mm(p.a,p.b)}</span><span class="mk"></span><span><span class="tt">${esc(p.n)}</span><span class="td" style="display:block">${ini(p.a)} a ${fim(p.b)}</span></span><span class="meta">${p.t.length} tarefas</span></button>`).join("");
+const pages=document.getElementById("pages");
+pages.insertAdjacentHTML("beforeend",P.map(p=>{
+ const months=[...new Set(p.t.map(x=>x[2]))].sort((a,b)=>a-b);
+ return `<section id="${p.id}" hidden><div class="pf"><b>Águas Profundas · Cronograma do EP</b><span>Etapa ${p.i} de 5</span></div><div class="head"><p class="eb">ETAPA ${p.i} DE 5</p><h1>${esc(p.n)}</h1><p>${esc(p.d)}</p></div>
+ <div class="chips"><span class="chip"><strong>${p.t.length}</strong> tarefas</span><span class="chip"><strong>${per(p.a,p.b)}</strong></span><span class="chip">${ini(p.a)} a ${fim(p.b)}</span></div>
+ <div class="grid2">${months.map(m=>{const ts=p.t.filter(x=>x[2]===m);return `<div class="card ck${ts.length>6?" wide":""}"><div class="ch"><h3>Começa no mês ${m}<small>${ini(m)} a ${fim(m)}</small></h3><span class="meta">${ts.length} ${ts.length>1?"tarefas":"tarefa"}</span></div><div class="ci">${ts.map(x=>item(x,p.c,x[1])).join("")}</div></div>`}).join("")}</div></section>`}).join(""));
+pages.insertAdjacentHTML("beforeend",`<section id="equipe" hidden><div class="pf"><b>Águas Profundas · Cronograma do EP</b><span>Equipe</span></div><div class="head"><p class="eb">PESSOAS</p><h1>Equipe</h1><p>O que cada pessoa faz, na ordem em que acontece. O lançamento do EP é de todo mundo.</p></div><div class="grid2">${TEAM.map(([n,k,r])=>{const mine=all.filter(({x})=>x[1].toLowerCase().includes(k.toLowerCase())).sort((u,v)=>u.x[2]-v.x[2]);return `<div class="card ck${mine.length>10?" wide":""}"><div class="ch"><h3>${esc(n)}<small>${esc(r)}</small></h3><span class="meta">${mine.length} ${mine.length>1?"tarefas":"tarefa"}</span></div><div class="ci">${mine.map(({x,p})=>`<div class="it${x[5]?" k":""}" style="--c:${p.c}"><i></i><span class="x">${esc(x[0])}</span><span class="meta">${per(x[2],x[3])}</span></div>`).join("")}</div></div>`}).join("")}</div></section>`);
+const pagesList=[{id:"inicio",n:"Início",ic:'<path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1z"/>'},{id:"calendario",n:"Calendário",ic:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>'},{id:"equipe",n:"Equipe",ic:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.6V20"/>'}];
+const btn=(t,n)=>`<button class="ni" data-go="${t.id}">${svg(t.ic)}<span>${esc(t.n)}</span>${n?`<span class="n">${n}</span>`:""}</button>`;
+document.getElementById("navA").innerHTML=pagesList.map(t=>btn(t)).join("");
+document.getElementById("navB").innerHTML=P.map(p=>btn(p,p.t.length)).join("");
+document.getElementById("mob").innerHTML=[pagesList[0],pagesList[1],...P,pagesList[2]].map(t=>btn(t)).join("");
+const ids=["inicio","calendario","equipe",...P.map(p=>p.id)];
+const show=id=>{if(!ids.includes(id))id="inicio";ids.forEach(i=>document.getElementById(i).hidden=i!==id);document.querySelectorAll(".ni").forEach(b=>{const on=b.dataset.go===id;b.toggleAttribute("aria-current",on);if(on)b.setAttribute("aria-current","page")});const m=document.querySelector('.mob .ni[aria-current]');m&&m.scrollIntoView({block:"nearest",inline:"nearest"});scrollTo(0,0)};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const id=b.dataset.go;if(location.hash!=="#"+id)location.hash=id;else show(id)});
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));addEventListener("load",()=>scrollTo(0,0));
+// ---- calendário ----
+const $=id=>document.getElementById(id);
+const pad=n=>String(n).padStart(2,"0");
+const iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const ISO=/^\d{4}-\d{2}-\d{2}$/;
+const fromIso=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+const FIX={},fix=(d,t,k,s)=>(FIX[iso(d)]=FIX[iso(d)]||[]).push({t,k,s});
+fix(new Date(2027,7,27),"Pagamento da parcela Secult",1,"Os trabalhos começam 10 dias depois");
+for(let m=1;m<=6;m++){const n=all.filter(({x})=>x[2]===m).length;fix(add(m-1),m===1?"Início dos trabalhos · mês 1":"Começa o mês "+m,0,n?n+(n>1?" tarefas começam":" tarefa começa"):"")}
+fix(new Date(2027,11,5),"Entregar as 6 faixas ao Braun",1,"Prazo combinado de 3 meses");
+fix(new Date(2028,2,5),"Fim do mês 6",1,"Lançamento, evento e prestação de contas");
+const pmOf=d=>{for(let m=1;m<=6;m++)if(d>=S&&d<add(m))return m;return 0};
+const today=new Date(),inProj=today>=new Date(2027,7,1)&&today<new Date(2028,3,1);
+let view=inProj?new Date(today.getFullYear(),today.getMonth(),1):new Date(2027,8,1),sel=iso(inProj?today:S);
+let added=[],db=null;
+const LS="aguas-profundas-tarefas";
+const lsGet=()=>{try{return JSON.parse(localStorage.getItem(LS)||"[]")}catch(e){return[]}};
+const lsSet=v=>{try{localStorage.setItem(LS,JSON.stringify(v));return true}catch(e){return false}};
+const valid=a=>a.filter(u=>u&&typeof u.t==="string"&&typeof u.d==="string"&&ISO.test(u.d));
+const msg=t=>$("fM").textContent=t;
+added=valid(lsGet());
+$("fR").innerHTML=["Todos",...TEAM.map(t=>t[0])].map(n=>`<option>${esc(n)}</option>`).join("");
+const dayItems=k=>[...(FIX[k]||[]).map(e=>({...e,c:e.k?"k":""})),...added.filter(u=>u.d===k).map(u=>({t:u.t,s:[u.r,u.n].filter(Boolean).join(" · "),c:"u",id:u.id}))];
+const pmsIn=(first,last)=>[1,2,3,4,5,6].filter(m=>add(m-1)<=last&&new Date(add(m)-864e5)>=first);
+const WK=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+// versão impressa: os 8 meses, de agosto/2027 a março/2028, 2 por página
+function renderPrint(){
+ const blk=(y,mo)=>{const first=new Date(y,mo,1),last=new Date(y,mo+1,0),off=(first.getDay()+6)%7,pms=pmsIn(first,last),a=pms[0],b=pms[pms.length-1];
+  let h="";for(let i=0;i<42;i++){const d=new Date(y,mo,1-off+i);if(i&&i%7===0&&d>last)break;const its=d.getMonth()===mo?dayItems(iso(d)):[];
+   h+=`<div class="pd${d.getMonth()!==mo?" o":""}"><span>${d.getDate()}</span>${its.map(e=>`<span class="e2 ${e.c}">${esc(e.t)}</span>`).join("")}</div>`}
+  const ph=pms.length?P.filter(p=>p.t.some(x=>x[2]<=b&&x[3]>=a)):[];
+  return `<div class="cpm"><div class="cph"><b>${MES[mo][0].toUpperCase()+MES[mo].slice(1)} de ${y}</b><span>${pms.length?per(a,b)+" do projeto":"Antes do início"}</span></div><div class="cpt">${ph.length?ph.map(p=>`<span style="--c:${p.c}"><i></i>${esc(p.n)}</span>`).join(""):"<span>Pagamento da Secult e preparação</span>"}</div><div class="cpw">${WK.map(w=>`<span>${w}</span>`).join("")}</div><div class="cpd">${h}</div></div>`};
+ const M=[[2027,7],[2027,8],[2027,9],[2027,10],[2027,11],[2028,0],[2028,1],[2028,2]];
+ let h="";for(let i=0;i<M.length;i+=2)h+=`<div class="cpg">${blk(...M[i])}${blk(...M[i+1])}</div>`;
+ $("calPrint").innerHTML=h;
+}
+function renderCal(){
+ const y=view.getFullYear(),mo=view.getMonth(),first=new Date(y,mo,1),last=new Date(y,mo+1,0),off=(first.getDay()+6)%7,tk=iso(new Date());
+ $("calT").textContent=MES[mo][0].toUpperCase()+MES[mo].slice(1)+" de "+y;
+ let h="";
+ for(let i=0;i<42;i++){const d=new Date(y,mo,1-off+i);if(i&&i%7===0&&d>last)break;const k=iso(d),its=dayItems(k);
+  h+=`<button class="dy${d.getMonth()!==mo?" o":""}${k===tk?" td":""}" data-day="${k}" aria-pressed="${k===sel}" aria-label="${d.getDate()} de ${MES[d.getMonth()]}${its.length?", "+its.length+(its.length>1?" itens":" item"):""}"><span class="dn">${d.getDate()}</span>${its.slice(0,3).map(e=>`<span class="e2 ${e.c}"${e.id?` data-id="${esc(e.id)}" title="Arraste para outro dia"`:""}>${esc(e.t)}</span>`).join("")}${its.length>3?`<span class="e2 more">+${its.length-3}</span>`:""}</button>`}
+ $("calG").innerHTML=h;
+ const pms=pmsIn(first,last);
+ if(pms.length){const a=pms[0],b=pms[pms.length-1],ts=all.filter(({x})=>x[2]<=b&&x[3]>=a).sort((u,v)=>u.x[2]-v.x[2]);
+  $("calPm").textContent=per(a,b).replace("Mês","Mês do projeto:").replace("Meses","Meses do projeto:");$("calPm").hidden=false;
+  $("cmS").textContent=(a===b?"Tarefas do mês "+a:"Tarefas dos meses "+a+" e "+b)+" do projeto";$("cmN").textContent=ts.length+" tarefas";
+  $("cmL").parentElement.classList.toggle("wide",ts.length>6);
+  $("cmL").innerHTML=ts.map(({x,p})=>`<div class="it${x[5]?" k":""}" style="--c:${p.c}"><i></i><span class="x">${esc(x[0])}</span><span class="meta">${per(x[2],x[3])}</span><span class="y">${esc(x[1])}</span></div>`).join("")}
+ else{$("calPm").hidden=true;$("cmS").textContent="Fora do período do projeto";$("cmN").textContent="0 tarefas";$("cmL").innerHTML=`<p class="emp" style="padding:14px 0">Nenhuma tarefa do cronograma neste mês.</p>`}
+ const d=fromIso(sel),m=pmOf(d),its=dayItems(sel);
+ $("dT").textContent=d.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("dS").textContent=m?"Mês "+m+" do projeto":"Fora do período do projeto";
+ renderPrint();
+ $("dL").innerHTML=its.length?its.map(e=>`<div class="de ${e.c}"><i></i><div class="dx"><b>${esc(e.t)}</b>${e.s?`<span>${esc(e.s)}</span>`:""}${e.id?`<div class="da"><input type="date" data-mv="${esc(e.id)}" value="${sel}" aria-label="Mudar a data de ${esc(e.t)}"><button class="rm" data-rm="${esc(e.id)}" aria-label="Apagar ${esc(e.t)}">Apagar</button></div>`:""}</div></div>`).join(""):`<p class="emp">Nada marcado neste dia.</p>`;
+}
+const pick=k=>{sel=k;const d=fromIso(k);view=new Date(d.getFullYear(),d.getMonth(),1);$("fD").value=k;renderCal()};
+$("calG").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if(!b)return;pick(b.dataset.day);
+ // em telas menores o painel do dia fica embaixo do calendário
+ if(matchMedia("(max-width:1100px)").matches)document.querySelector(".dayp").scrollIntoView({behavior:"smooth",block:"start"})});
+async function moveTask(id,day){const u=added.find(x=>x.id===id);if(!u||u.d===day||!ISO.test(day))return;
+ const old=u.d;added=added.map(x=>x.id===id?{...x,d:day}:x);pick(day);
+ try{if(db)await db.doc("tarefas/"+id).update({d:day});else lsSet(added);msg("Tarefa movida para "+f(fromIso(day))+".")}
+ catch(err){added=added.map(x=>x.id===id?{...x,d:old}:x);renderCal();msg("Não foi possível mover. Você precisa de permissão de edição nesta página.")}}
+// arrastar com mouse, caneta ou dedo (pointer events funcionam também no toque)
+let drag=null;
+$("calG").addEventListener("pointerdown",e=>{const c=e.target.closest(".e2.u[data-id]");if(!c||e.button>0)return;drag={id:c.dataset.id,x:e.clientX,y:e.clientY,el:c,g:null,over:null}});
+addEventListener("pointermove",e=>{if(!drag)return;
+ if(!drag.g){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;
+  const g=drag.el.cloneNode(true);g.classList.add("ghost");g.style.width=Math.max(drag.el.offsetWidth,90)+"px";g.style.fontSize="11.5px";g.style.height="auto";g.style.padding="2px 8px";
+  document.body.appendChild(g);document.body.classList.add("dragging");drag.g=g}
+ e.preventDefault();
+ drag.g.style.transform=`translate(${e.clientX+8}px,${e.clientY+8}px)`;
+ const t=document.elementFromPoint(e.clientX,e.clientY),day=t&&t.closest("#calG [data-day]");
+ if(drag.over!==day){drag.over&&drag.over.classList.remove("drop");day&&day.classList.add("drop");drag.over=day}},{passive:false});
+const endDrag=e=>{if(!drag)return;const d=drag;drag=null;if(!d.g)return;d.g.remove();document.body.classList.remove("dragging");
+ if(d.over){d.over.classList.remove("drop");if(e.type==="pointerup")moveTask(d.id,d.over.dataset.day)}};
+addEventListener("pointerup",endDrag);addEventListener("pointercancel",endDrag);
+$("dL").addEventListener("change",e=>{const i=e.target.closest("[data-mv]");if(i&&ISO.test(i.value))moveTask(i.dataset.mv,i.value)});
+$("calPrev").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);renderCal()});
+$("calNext").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()});
+$("dL").addEventListener("click",async e=>{const b=e.target.closest("[data-rm]");if(!b)return;
+ if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Confirmar?";return}
+ const id=b.dataset.rm;b.disabled=true;
+ try{if(db)await db.doc("tarefas/"+id).delete();else{added=added.filter(u=>u.id!==id);lsSet(added)}renderCal();msg("Tarefa apagada.")}
+ catch(err){b.disabled=false;msg("Não foi possível apagar. Você precisa de permissão de edição nesta página.")}});
+$("fm").addEventListener("submit",async e=>{e.preventDefault();const t=$("fT").value.trim(),d=$("fD").value;if(!t||!ISO.test(d))return;
+ const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:t.slice(0,120),d,r:$("fR").value,n:$("fN").value.trim().slice(0,160),at:Date.now()};
+ $("fB").disabled=true;
+ try{if(db){await db.doc("tarefas/"+it.id).set(it);if(!added.some(u=>u.id===it.id))added=[...added,it];msg("Tarefa salva para toda a equipe.")}
+  else{added=[...added,it];msg(lsSet(added)?"Tarefa salva neste navegador.":"Não deu para salvar: a tarefa some ao fechar a página.")}
+  $("fT").value="";$("fN").value="";pick(d)}
+ catch(err){msg("Não foi possível salvar. Você precisa de permissão de edição nesta página.")}
+ $("fB").disabled=false});
+$("fD").value=sel;
+msg("Salva só neste navegador.");
+renderCal();
+// na página do Claude as tarefas ficam salvas para a equipe; aberto do computador, só no navegador
+if(window.claude&&typeof claude.use==="function")claude.use("db").then(d=>{if(!d)return;db=d;msg("Carregando tarefas da equipe…");
+ const tm=setTimeout(()=>msg("Não consegui carregar as tarefas da equipe. Recarregue a página."),10000);
+ d.collection("tarefas").onSnapshot(s=>{clearTimeout(tm);added=valid(s.docs.map(x=>({...x.data(),id:x.id})));msg("As tarefas adicionadas aqui aparecem para toda a equipe.");renderCal()},
+  ()=>{clearTimeout(tm);msg("Não consegui carregar as tarefas da equipe.")})}).catch(()=>{});
+// contagem até o início, ou em que mês o projeto está
+const now=new Date(),day=864e5,E=add(6);
+const units=(a)=>`<div class="cu"><strong>${a[0]}</strong><span>${a[1]}</span></div>`;
+if(now<S){const d=Math.ceil((S-now)/day);document.getElementById("cd").innerHTML=units([Math.floor(d/30),"meses"])+units([d%30,"dias"]);document.getElementById("evPill").textContent="Faltam "+d+" dias";document.getElementById("progL").textContent="O projeto começa em 06/09/2027"}
+else if(now<E){const m=Math.floor((now.getFullYear()-S.getFullYear())*12+now.getMonth()-S.getMonth()-(now.getDate()<S.getDate()?1:0))+1;document.getElementById("evTitle").textContent="Projeto em andamento";document.getElementById("evPill").textContent="Estamos no mês "+m;document.getElementById("cd").innerHTML=units([m,"de 6 meses"]);const pc=Math.round((now-S)/(E-S)*100);document.getElementById("prog").style.width=pc+"%";document.getElementById("progL").textContent=pc+"% do tempo do projeto"}
+else{document.getElementById("evTitle").textContent="Período do projeto encerrado";document.getElementById("evPill").textContent="Prestação de contas";document.getElementById("prog").style.width="100%";document.getElementById("progL").textContent="Projeto concluído"}
+}
+</script>
+</body>
+</html>
