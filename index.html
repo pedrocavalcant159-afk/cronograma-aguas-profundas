@@ -443,9 +443,10 @@ $("calPrev").addEventListener("click",()=>{view=new Date(view.getFullYear(),view
 $("calNext").addEventListener("click",()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);renderCal()});
 $("dL").addEventListener("click",async e=>{const b=e.target.closest("[data-rm]");if(!b)return;
  if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Confirmar?";return}
- const id=b.dataset.rm;b.disabled=true;
- try{if(db)await db.doc("tarefas/"+id).delete();else{added=added.filter(u=>u.id!==id);lsSet(added)}renderCal();msg("Tarefa apagada.")}
- catch(err){b.disabled=false;msg("Não foi possível apagar. Confira a internet ou a permissão de edição.")}});
+ // some na hora; volta se o banco recusar
+ const id=b.dataset.rm,prev=added;added=added.filter(u=>u.id!==id);renderCal();
+ try{if(db)await db.doc("tarefas/"+id).delete();else lsSet(added);msg("Tarefa apagada.")}
+ catch(err){added=prev;renderCal();msg("Não foi possível apagar. Confira a internet ou a permissão de edição.")}});
 $("fm").addEventListener("submit",async e=>{e.preventDefault();const t=$("fT").value.trim(),d=$("fD").value;if(!t||!ISO.test(d))return;
  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:t.slice(0,120),d,r:$("fR").value,n:$("fN").value.trim().slice(0,160),at:Date.now()};
  $("fB").disabled=true;
