@@ -423,7 +423,7 @@ $("calG").addEventListener("click",e=>{const b=e.target.closest("[data-day]");if
 async function moveTask(id,day){const u=added.find(x=>x.id===id);if(!u||u.d===day||!ISO.test(day))return;
  const old=u.d;added=added.map(x=>x.id===id?{...x,d:day}:x);pick(day);
  try{if(db)await db.doc("tarefas/"+id).update({d:day});else lsSet(added);msg("Tarefa movida para "+f(fromIso(day))+".")}
- catch(err){added=added.map(x=>x.id===id?{...x,d:old}:x);renderCal();msg("Não foi possível mover. Você precisa de permissão de edição nesta página.")}}
+ catch(err){added=added.map(x=>x.id===id?{...x,d:old}:x);renderCal();msg("Não foi possível mover. Confira a internet ou a permissão de edição.")}}
 // arrastar com mouse, caneta ou dedo (pointer events funcionam também no toque)
 let drag=null;
 $("calG").addEventListener("pointerdown",e=>{const c=e.target.closest(".e2.u[data-id]");if(!c||e.button>0)return;drag={id:c.dataset.id,x:e.clientX,y:e.clientY,el:c,g:null,over:null}});
@@ -445,23 +445,30 @@ $("dL").addEventListener("click",async e=>{const b=e.target.closest("[data-rm]")
  if(!b.dataset.armed){b.dataset.armed=1;b.textContent="Confirmar?";return}
  const id=b.dataset.rm;b.disabled=true;
  try{if(db)await db.doc("tarefas/"+id).delete();else{added=added.filter(u=>u.id!==id);lsSet(added)}renderCal();msg("Tarefa apagada.")}
- catch(err){b.disabled=false;msg("Não foi possível apagar. Você precisa de permissão de edição nesta página.")}});
+ catch(err){b.disabled=false;msg("Não foi possível apagar. Confira a internet ou a permissão de edição.")}});
 $("fm").addEventListener("submit",async e=>{e.preventDefault();const t=$("fT").value.trim(),d=$("fD").value;if(!t||!ISO.test(d))return;
  const it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),t:t.slice(0,120),d,r:$("fR").value,n:$("fN").value.trim().slice(0,160),at:Date.now()};
  $("fB").disabled=true;
  try{if(db){await db.doc("tarefas/"+it.id).set(it);if(!added.some(u=>u.id===it.id))added=[...added,it];msg("Tarefa salva para toda a equipe.")}
   else{added=[...added,it];msg(lsSet(added)?"Tarefa salva neste navegador.":"Não deu para salvar: a tarefa some ao fechar a página.")}
   $("fT").value="";$("fN").value="";pick(d)}
- catch(err){msg("Não foi possível salvar. Você precisa de permissão de edição nesta página.")}
+ catch(err){msg("Não foi possível salvar. Confira a internet ou a permissão de edição.")}
  $("fB").disabled=false});
 $("fD").value=sel;
 msg("Salva só neste navegador.");
 renderCal();
-// na página do Claude as tarefas ficam salvas para a equipe; aberto do computador, só no navegador
-if(window.claude&&typeof claude.use==="function")claude.use("db").then(d=>{if(!d)return;db=d;msg("Carregando tarefas da equipe…");
+// banco de dados: Firebase (link do GitHub); dentro do Claude, que bloqueia sites de fora, usa o banco do próprio Claude
+const listen=d=>{db=d;msg("Carregando tarefas da equipe…");
  const tm=setTimeout(()=>msg("Não consegui carregar as tarefas da equipe. Recarregue a página."),10000);
  d.collection("tarefas").onSnapshot(s=>{clearTimeout(tm);added=valid(s.docs.map(x=>({...x.data(),id:x.id})));msg("As tarefas adicionadas aqui aparecem para toda a equipe.");renderCal()},
-  ()=>{clearTimeout(tm);msg("Não consegui carregar as tarefas da equipe.")})}).catch(()=>{});
+  err=>{clearTimeout(tm);msg(err&&err.code==="permission-denied"?"O banco de dados ainda não está liberado (faltam as regras do Firebase).":"Não consegui carregar as tarefas da equipe.")})};
+// a chave do Firebase pode ficar no código: quem protege os dados são as regras (firestore.rules)
+const FB={apiKey:"AIzaSyByhs5h1TbBs5AmvxoPcrP5NGqcK8fwC4c",authDomain:"aguasprof.firebaseapp.com",projectId:"aguasprof",storageBucket:"aguasprof.firebasestorage.app",messagingSenderId:"1001557830485",appId:"1:1001557830485:web:f6dd8aa3831c48976adddc"};
+const FV="https://www.gstatic.com/firebasejs/12.7.0/";
+if(window.claude&&typeof claude.use==="function")claude.use("db").then(d=>{if(d)listen(d)}).catch(()=>{});
+else Promise.all([import(FV+"firebase-app.js"),import(FV+"firebase-firestore.js")]).then(([A,F])=>{const fs=F.getFirestore(A.initializeApp(FB));
+ listen({doc:p=>{const r=F.doc(fs,p);return{set:v=>F.setDoc(r,v),update:v=>F.updateDoc(r,v),delete:()=>F.deleteDoc(r)}},collection:p=>({onSnapshot:(cb,er)=>F.onSnapshot(F.collection(fs,p),cb,er)})})})
+ .catch(()=>msg("Não consegui conectar ao banco de dados. As tarefas ficam só neste navegador."));
 // contagem até o início, ou em que mês o projeto está
 const now=new Date(),day=864e5,E=add(6);
 const units=(a)=>`<div class="cu"><strong>${a[0]}</strong><span>${a[1]}</span></div>`;

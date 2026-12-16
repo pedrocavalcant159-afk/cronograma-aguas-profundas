@@ -1,0 +1,24 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Tarefas do calendário do site. Sem login: quem tem o link pode ler, adicionar, mover e apagar.
+    match /tarefas/{id} {
+      allow read, delete: if true;
+      allow create, update: if tarefaValida(request.resource.data);
+    }
+    // Todo o resto do banco fica fechado.
+    match /{caminho=**} {
+      allow read, write: if false;
+    }
+  }
+
+  function tarefaValida(t) {
+    return t.keys().hasOnly(['id', 't', 'd', 'r', 'n', 'at'])
+      && t.t is string && t.t.size() > 0 && t.t.size() <= 120
+      && t.d is string && t.d.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+      && (!('r' in t) || (t.r is string && t.r.size() <= 60))
+      && (!('n' in t) || (t.n is string && t.n.size() <= 160))
+      && (!('id' in t) || (t.id is string && t.id.size() <= 40))
+      && (!('at' in t) || t.at is number);
+  }
+}
